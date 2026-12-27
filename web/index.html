@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RankLens：在本机运行的 SEO / GEO 内容审计工具。用真实页面证据生成内容简报与 30 天行动计划，无需 API Key。">
+  <meta name="theme-color" content="#12261f">
+  <title>RankLens · 本地 SEO / GEO 内容审计与 30 天行动计划</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#auditForm">跳到审计表单</a>
+
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="RankLens 首页">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="42" height="42" rx="13" fill="#12261f"></rect>
+          <circle cx="20" cy="19" r="9" fill="none" stroke="#d9f36f" stroke-width="3"></circle>
+          <path d="M26.5 26.5L35 35" fill="none" stroke="#d9f36f" stroke-width="3.2" stroke-linecap="round"></path>
+          <circle cx="20" cy="19" r="2.6" fill="#ff7452"></circle>
+        </svg>
+        <span class="brand-word">RankLens</span>
+        <span class="brand-tag">内容审计工作台</span>
+      </a>
+      <nav class="topbar-nav" aria-label="页内导航">
+        <a href="#auditForm">新建审计</a>
+        <a href="#method">工作方式</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="local-chip"><span class="pulse-dot" aria-hidden="true"></span>仅在本机运行</span>
+        <button type="button" class="top-demo" id="topDemoBtn">
+          <span class="top-demo-label">加载演示</span>
+          <span class="top-demo-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>LOCAL SEO / GEO CONTENT DIAGNOSTICS</p>
+        <h1 id="heroTitle">把一篇网页，<br>拆成一份<span class="hl">能执行</span>的增长清单。</h1>
+        <p class="hero-lede">RankLens 在本机读取真实页面，用 30 项可解释检查定位内容缺口，并生成可复制的内容简报与 30 天行动计划。不是泛泛的提示词，而是有证据的下一步。</p>
+        <div class="hero-facts" role="list" aria-label="产品要点">
+          <div class="hero-fact" role="listitem"><strong>30</strong><span>项真实检查</span></div>
+          <div class="hero-fact" role="listitem"><strong>7</strong><span>个评分维度</span></div>
+          <div class="hero-fact" role="listitem"><strong>0</strong><span>第三方依赖</span></div>
+          <div class="hero-fact" role="listitem"><strong>100%</strong><span>本地确定性生成</span></div>
+        </div>
+        <div class="hero-quote">
+          <span class="hero-quote-mark" aria-hidden="true">“</span>
+          <p>先看页面上的证据，再谈怎么改。每一个分数，都能追溯到具体检查。</p>
+        </div>
+      </div>
+
+      <div class="audit-card-wrap">
+        <div class="audit-card-glow" aria-hidden="true"></div>
+        <section class="audit-card" id="audit-form" aria-labelledby="auditTitle">
+          <div class="audit-card-head">
+            <div>
+              <p class="kicker">NEW AUDIT <span class="kicker-slash">/</span> 约 10 秒</p>
+              <h2 id="auditTitle">开始一次内容审计</h2>
+            </div>
+            <span class="privacy-seal" title="页面内容只发送到 127.0.0.1 上的本地服务">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.4-2.8 8.1-7 10-4.2-1.9-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              Local only
+            </span>
+          </div>
+
+          <div class="source-tabs" role="tablist" aria-label="输入方式">
+            <button type="button" class="source-tab is-active" id="tab-url" role="tab" aria-selected="true" aria-controls="panel-url" data-source-tab="url">
+              <span class="source-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9S15 18 12 21c-3-3-4.5-6-4.5-9S9 6 12 3z"/></svg>
+              </span>
+              网页 URL
+            </button>
+            <button type="button" class="source-tab" id="tab-html" role="tab" aria-selected="false" aria-controls="panel-html" data-source-tab="html" tabindex="-1">
+              <span class="source-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4m8-8l4 4-4 4M14 4l-4 16"/></svg>
+              </span>
+              粘贴 HTML
+            </button>
+          </div>
+
+          <form id="auditForm" novalidate>
+            <div class="tab-panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+              <label class="field-label" for="urlInput">公开页面地址</label>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9S15 18 12 21c-3-3-4.5-6-4.5-9S9 6 12 3z"/></svg>
+                </span>
+                <input id="urlInput" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/guides/your-article" aria-describedby="urlHint">
+              </div>
+              <p class="field-hint" id="urlHint">本机服务端抓取初始 HTML，带超时、字节数、重定向与 SSRF 防护。不执行 JavaScript，不登录、不绕过付费墙。</p>
+            </div>
+
+            <div class="tab-panel" id="panel-html" role="tabpanel" aria-labelledby="tab-html" hidden>
+              <label class="field-label" for="htmlInput">页面 HTML 源码</label>
+              <textarea id="htmlInput" name="html" rows="7" spellcheck="false" placeholder="<!doctype html>&#10;<html lang=&quot;zh-CN&quot;>&#10;  <head><title>你的页面标题</title>…</head>&#10;  <body>…</body>&#10;</html>" aria-describedby="htmlHint"></textarea>
+              <label class="field-label field-label-sub" for="baseUrlInput">页面原始 URL <span>选填，用于解析相对链接</span></label>
+              <div class="input-shell input-shell-compact">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>
+                </span>
+                <input id="baseUrlInput" name="base_url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/your-page">
+              </div>
+              <p class="field-hint" id="htmlHint">这个地址仅用于把相对 href 解析为站内/站外链接，不会再发起网络请求。留空时链接相关检查按“不适用”处理。</p>
+            </div>
+
+            <div class="keyword-field">
+              <div class="field-label-row">
+                <label class="field-label" for="keywordsInput">目标关键词 <span>选填</span></label>
+                <span class="field-mini">逗号或换行分隔 · 最多 12 个</span>
+              </div>
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                </span>
+                <input id="keywordsInput" name="keywords" type="text" autocomplete="off" placeholder="例如：B2B 内容营销, 内容营销策略, 线索转化">
+              </div>
+              <p class="field-hint">第一个关键词作为主关键词参与标题、H1、摘要与正文检查；其余关键词会进入覆盖矩阵与简报。</p>
+            </div>
+
+            <div id="formError" class="form-error" role="alert" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="auditBtn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">开始审计</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="btn btn-secondary" id="demoBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+                <span id="demoBtnLabel">加载演示页面</span>
+              </button>
+            </div>
+            <div class="form-foot">
+              <span class="form-foot-dot" aria-hidden="true"></span>
+              <p>页面内容只发送到 <code>127.0.0.1</code> 上的本地服务。不调用第三方 API，不需要 API Key，也不会上传你的 HTML。</p>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="method-band" id="method" aria-labelledby="methodTitle">
+      <div class="method-intro">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FROM PAGE TO PLAN</p>
+        <h2 id="methodTitle">不是又一个<br>提示词生成器。</h2>
+        <p>每一步都从页面事实出发。没有虚构的页面内容，没有“保证排名”的空话，也没有不落地的泛泛建议。</p>
+      </div>
+      <ol class="method-steps">
+        <li>
+          <span class="method-num">01</span>
+          <h3>真实抽取</h3>
+          <p>读取已返回的 HTML：标题、摘要、H1/H2、正文、链接、图片、Schema、作者与日期。结论附上实际文本或长度。</p>
+        </li>
+        <li>
+          <span class="method-num">02</span>
+          <h3>透明评分</h3>
+          <p>7 个类别、30 项检查，每项都有明确的得分与扣分理由。不适用项剔除分母，总分可以逐项复核。</p>
+        </li>
+        <li>
+          <span class="method-num">03</span>
+          <h3>内容简报</h3>
+          <p>基于真实 H1/H2、主关键词与缺口，确定性生成标题、摘要、大纲、FAQ、Schema 与内链建议，全部可复制。</p>
+        </li>
+        <li>
+          <span class="method-num">04</span>
+          <h3>30 天计划</h3>
+          <p>把每个未通过项变成有证据、有验收标准、有负责人占位的任务，按四周排期，可下载 CSV 与 Markdown。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="results" id="results" hidden aria-labelledby="reportTitle">
+      <div id="reportHeader"></div>
+      <div id="reportOverview"></div>
+      <div id="reportTabs"></div>
+      <div id="reportPanels"></div>
+      <div class="results-footnote">
+        <span class="results-footnote-mark" aria-hidden="true">i</span>
+        <p>RankLens 是本地启发式内容审计工具：得分与优先级用于编辑排期，不代表 Google / Bing 官方诊断，也不预测排名、流量或 AI 引用。所有建议文案在发布前都需要人工核实。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark brand-mark-small" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="42" height="42" rx="13" fill="#12261f"></rect>
+          <circle cx="20" cy="19" r="9" fill="none" stroke="#d9f36f" stroke-width="3"></circle>
+          <path d="M26.5 26.5L35 35" fill="none" stroke="#d9f36f" stroke-width="3.2" stroke-linecap="round"></path>
+          <circle cx="20" cy="19" r="2.6" fill="#ff7452"></circle>
+        </svg>
+        <div><strong>RankLens</strong><span>看见证据，再改内容。</span></div>
+      </div>
+      <p class="footer-meta">本地运行 · Python 标准库 · 无需 API Key · MIT License</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">RankLens 需要启用 JavaScript 才能运行审计界面。服务端 API 仍可通过 <code>POST /api/analyze</code> 使用。</div>
+  </noscript>
+</body>
+</html>
